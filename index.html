@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Almira - Sistem Manajemen Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .hidden-section { display: none !important; }
+        @media print {
+            body * { visibility: hidden; }
+            #eTicketDisplay, #eTicketDisplay * { visibility: visible; }
+            #eTicketDisplay { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+    <nav class="bg-[#1E40AF] text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex flex-wrap items-center justify-between px-4 py-4 lg:px-6">
+            <a href="#home" class="text-xl font-extrabold tracking-wide">🚌 BUS ALMIRA</a>
+            <div class="flex flex-wrap gap-4 text-sm font-medium">
+                <a href="#home" class="hover:text-yellow-300">Beranda</a>
+                <a href="#search" class="hover:text-yellow-300">Tiket</a>
+                <a href="#routes" class="hover:text-yellow-300">Rute</a>
+                <a href="#fleet" class="hover:text-yellow-300">Armada</a>
+                <a href="#tracking" class="hover:text-yellow-300">Tracking</a>
+                <a href="#testimonials" class="hover:text-yellow-300">Testimoni</a>
+                <a href="#faq" class="hover:text-yellow-300">FAQ</a>
+                <button type="button" onclick="openAdminPanel()" class="rounded-full border border-white/70 px-4 py-2 font-semibold text-white transition hover:bg-white/10">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-6 lg:px-6 lg:py-8 space-y-8">
+        <section id="home" class="rounded-[32px] bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#1D4ED8] p-6 text-white shadow-2xl lg:p-10">
+            <div class="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+                <div>
+                    <p class="mb-3 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">Aman • Nyaman • Tepat Waktu • Melayani Seluruh Indonesia</p>
+                    <h1 class="text-4xl font-black leading-tight sm:text-5xl">Perjalanan nyaman, aman, dan terjangkau bersama Bus Almira.</h1>
+                    <p class="mt-4 max-w-2xl text-lg text-blue-50">Nikmati perjalanan lintas kota dengan armada modern, sopir profesional, dan layanan pelanggan 24 jam.</p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#search" class="btn-animate rounded-full bg-[#FACC15] px-6 py-3 font-bold text-[#1E40AF] shadow-lg transition hover:scale-105 hover:bg-yellow-300">Pesan Tiket Sekarang</a>
+                        <a href="#routes" class="rounded-full border border-white/70 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Lihat Rute Populer</a>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe0DEMsSgkdxmhLX-MyQCsoFSTq8KXT0zibuh7aar1Ig&s=10" alt="Bus modern di jalan" class="w-full rounded-[24px] border border-white/20 shadow-xl">
+                </div>
+            </div>
+        </section>
+
+        <section id="search" class="rounded-[28px] bg-white p-6 shadow-xl ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold text-[#1E40AF]">Form Pencarian Tiket</h2>
+                <p class="mt-2 text-slate-600">Pesan tiket dengan cepat dan mudah.</p>
+            </div>
+            <form class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                <label class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                    <span class="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700"><i class="fa-solid fa-location-dot text-[#1E40AF]"></i> Kota Asal</span>
+                    <select class="w-full bg-transparent outline-none">
+                        <option>Pontianak</option>
+                        <option>Singkawang</option>
+                        <option>Sintang</option>
+                    </select>
+                </label>
+                <label class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                    <span class="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700"><i class="fa-solid fa-location-dot text-[#1E40AF]"></i> Kota Tujuan</span>
+                    <select class="w-full bg-transparent outline-none">
+                        <option>Sintang</option>
+                        <option>Putussibau</option>
+                        <option>Sambas</option>
+                        <option>Ketapang</option>
+                    </select>
+                </label>
+                <label class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                    <span class="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700"><i class="fa-regular fa-calendar text-[#1E40AF]"></i> Tanggal Berangkat</span>
+                    <input type="date" class="w-full bg-transparent outline-none">
+                </label>
+                <label class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                    <span class="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700"><i class="fa-solid fa-user-group text-[#1E40AF]"></i> Jumlah Penumpang</span>
+                    <select class="w-full bg-transparent outline-none">
+                        <option>1 Penumpang</option>
+                        <option>2 Penumpang</option>
+                        <option>3 Penumpang</option>
+                        <option>4 Penumpang</option>
+                    </select>
+                </label>
+                <button type="submit" class="rounded-2xl bg-[#FACC15] px-4 py-4 font-bold text-[#1E40AF] shadow-md transition hover:bg-yellow-300">🔍 Cari Tiket</button>
+            </form>
+        </section>
+
+        <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-[24px] bg-white p-6 text-center shadow-lg ring-1 ring-slate-200">
+                <p class="text-4xl font-black text-[#1E40AF]">+500</p>
+                <p class="mt-2 font-semibold text-slate-700">Perjalanan</p>
+            </div>
+            <div class="rounded-[24px] bg-white p-6 text-center shadow-lg ring-1 ring-slate-200">
+                <p class="text-4xl font-black text-[#1E40AF]">+20</p>
+                <p class="mt-2 font-semibold text-slate-700">Armada</p>
+            </div>
+            <div class="rounded-[24px] bg-white p-6 text-center shadow-lg ring-1 ring-slate-200">
+                <p class="text-4xl font-black text-[#1E40AF]">+10.000</p>
+                <p class="mt-2 font-semibold text-slate-700">Penumpang</p>
+            </div>
+            <div class="rounded-[24px] bg-white p-6 text-center shadow-lg ring-1 ring-slate-200">
+                <p class="text-4xl font-black text-[#1E40AF]">24 Jam</p>
+                <p class="mt-2 font-semibold text-slate-700">Customer Service</p>
+            </div>
+        </section>
+
+        <section id="routes" class="rounded-[28px] bg-[#F8FAFC] p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold text-[#1E40AF]">Rute Populer</h2>
+                    <p class="mt-2 text-slate-600">Pilihan favorit pelanggan kami.</p>
+                </div>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <article class="rounded-[24px] bg-white p-5 shadow-md">
+                    <h3 class="text-lg font-bold text-slate-800">Pontianak → Sintang</h3>
+                    <p class="mt-2 text-sm text-slate-500">Perjalanan nyaman dan cepat</p>
+                    <p class="mt-4 text-xl font-black text-[#1E40AF]">Rp150.000</p>
+                </article>
+                <article class="rounded-[24px] bg-white p-5 shadow-md">
+                    <h3 class="text-lg font-bold text-slate-800">Pontianak → Putussibau</h3>
+                    <p class="mt-2 text-sm text-slate-500">Layanan terbaik untuk perjalanan jauh</p>
+                    <p class="mt-4 text-xl font-black text-[#1E40AF]">Rp250.000</p>
+                </article>
+                <article class="rounded-[24px] bg-white p-5 shadow-md">
+                    <h3 class="text-lg font-bold text-slate-800">Pontianak → Sambas</h3>
+                    <p class="mt-2 text-sm text-slate-500">Tersedia setiap hari</p>
+                    <p class="mt-4 text-xl font-black text-[#1E40AF]">Rp120.000</p>
+                </article>
+                <article class="rounded-[24px] bg-white p-5 shadow-md">
+                    <h3 class="text-lg font-bold text-slate-800">Pontianak → Ketapang</h3>
+                    <p class="mt-2 text-sm text-slate-500">Waktu berangkat fleksibel</p>
+                    <p class="mt-4 text-xl font-black text-[#1E40AF]">Rp200.000</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="fleet" class="rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold text-[#1E40AF]">Armada Bus</h2>
+                <p class="mt-2 text-slate-600">Pilih armada sesuai kebutuhan perjalanan Anda.</p>
+            </div>
+            <div class="grid gap-6 md:grid-cols-3">
+                <article class="overflow-hidden rounded-[24px] border border-slate-200 shadow-md">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLDssQX1a2XQbVzer2-_a_2j49EQSVsh9_GwEcOTKemw&s=10" alt="Bus eksekutif" class="h-44 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-slate-800">Bus Eksekutif</h3>
+                        <p class="mt-2 text-sm text-slate-500">Kapasitas 40 penumpang</p>
+                        <p class="mt-3 text-sm text-slate-600">Fasilitas: WiFi, AC, TV, Charger</p>
+                        <a href="#" class="mt-4 inline-block rounded-full bg-[#1E40AF] px-4 py-2 text-sm font-semibold text-white">Detail</a>
+                    </div>
+                </article>
+                <article class="overflow-hidden rounded-[24px] border border-slate-200 shadow-md">
+                    <img src="https://th.bing.com/th/id/OIP.XRyCTtiJ9n8IxZDr5XnVdgHaEK?w=289&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Bus sleeper" class="h-44 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-slate-800">Bus Sleeper</h3>
+                        <p class="mt-2 text-sm text-slate-500">Kapasitas 30 penumpang</p>
+                        <p class="mt-3 text-sm text-slate-600">Fasilitas: Reclining Seat, Toilet, Air Mineral</p>
+                        <a href="#" class="mt-4 inline-block rounded-full bg-[#1E40AF] px-4 py-2 text-sm font-semibold text-white">Detail</a>
+                    </div>
+                </article>
+                <article class="overflow-hidden rounded-[24px] border border-slate-200 shadow-md">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDsCliKWsna1XEM29s2-qUJd9sUE_50GEIO1GTLUnxQ&s=10" alt="Bus VIP" class="h-44 w-full object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-slate-800">Bus VIP</h3>
+                        <p class="mt-2 text-sm text-slate-500">Kapasitas 24 penumpang</p>
+                        <p class="mt-3 text-sm text-slate-600">Fasilitas: WiFi, AC, TV, Charger, Toilet</p>
+                        <a href="#" class="mt-4 inline-block rounded-full bg-[#1E40AF] px-4 py-2 text-sm font-semibold text-white">Detail</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="rounded-[28px] bg-[#1F2937] p-6 text-white shadow-lg lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold">Fasilitas Bus</h2>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-wifi mb-2 text-2xl text-[#FACC15]"></i><p>WiFi</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-snowflake mb-2 text-2xl text-[#FACC15]"></i><p>AC</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-tv mb-2 text-2xl text-[#FACC15]"></i><p>TV</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-plug mb-2 text-2xl text-[#FACC15]"></i><p>Charger</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-bed mb-2 text-2xl text-[#FACC15]"></i><p>Reclining Seat</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-restroom mb-2 text-2xl text-[#FACC15]"></i><p>Toilet</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-bottle-water mb-2 text-2xl text-[#FACC15]"></i><p>Air Mineral</p></div>
+                <div class="rounded-[20px] bg-white/10 p-4 text-center"><i class="fa-solid fa-clock mb-2 text-2xl text-[#FACC15]"></i><p>On Time</p></div>
+            </div>
+        </section>
+
+        <section class="rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold text-[#1E40AF]">Langkah Pemesanan</h2>
+            </div>
+            <div class="grid gap-4 md:grid-cols-4">
+                <div class="rounded-[20px] border border-slate-200 p-5 text-center">
+                    <div class="mb-3 text-3xl font-black text-[#FACC15]">1</div>
+                    <h3 class="font-bold text-slate-800">Pilih Rute</h3>
+                </div>
+                <div class="rounded-[20px] border border-slate-200 p-5 text-center">
+                    <div class="mb-3 text-3xl font-black text-[#FACC15]">2</div>
+                    <h3 class="font-bold text-slate-800">Isi Data</h3>
+                </div>
+                <div class="rounded-[20px] border border-slate-200 p-5 text-center">
+                    <div class="mb-3 text-3xl font-black text-[#FACC15]">3</div>
+                    <h3 class="font-bold text-slate-800">Bayar</h3>
+                </div>
+                <div class="rounded-[20px] border border-slate-200 p-5 text-center">
+                    <div class="mb-3 text-3xl font-black text-[#FACC15]">4</div>
+                    <h3 class="font-bold text-slate-800">E-Ticket</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="rounded-[28px] bg-gradient-to-r from-[#FACC15] to-yellow-300 p-6 shadow-xl lg:p-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#1E40AF]">Promo Spesial</p>
+                    <h2 class="text-3xl font-black text-[#1F2937]">Promo Liburan</h2>
+                    <p class="mt-2 text-slate-700">Diskon 20% untuk minimal pembelian 2 tiket.</p>
+                </div>
+                <a href="#search" class="rounded-full bg-[#1E40AF] px-6 py-3 font-bold text-white transition hover:bg-[#17358a]">Pesan Sekarang</a>
+            </div>
+        </section>
+
+        <div class="grid gap-6 xl:grid-cols-[1fr_1fr]">
+            <section id="tracking" class="rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+                <div class="mb-6 text-center">
+                    <h2 class="text-3xl font-bold text-[#1E40AF]">Tracking Bus</h2>
+                    <p class="mt-2 text-slate-600">Pantau status perjalanan Anda.</p>
+                </div>
+                <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+                    <div class="rounded-[24px] bg-slate-50 p-6">
+                        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#1E40AF]">Status Perjalanan</p>
+                        <div class="mt-4 flex items-center gap-3">
+                            <span id="trackingStatusDot" class="h-3 w-3 rounded-full bg-green-500"></span>
+                            <p id="trackingStatusText" class="text-lg font-semibold text-slate-800">Sedang Berjalan</p>
+                        </div>
+                        <p id="trackingSpeed" class="mt-4 text-slate-600">Kecepatan: 80 km/jam</p>
+                        <p id="trackingEta" class="mt-2 text-slate-600">Estimasi Tiba: 14:35 WIB</p>
+                    </div>
+                    <div class="rounded-[24px] border border-slate-200 p-6">
+                        <p id="trackingMessage" class="text-lg font-semibold text-slate-800">Bus saat ini sedang melintas melalui jalur utama menuju tujuan.</p>
+                        <div id="trackingLocation" class="mt-4 rounded-[20px] bg-blue-50 p-4 text-sm text-slate-700">📍 Posisi terbaru: KM 142, jalur Pontianak - Sintang</div>
+                        <a href="#testimonials" class="mt-5 inline-flex rounded-full bg-[#1E40AF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17358a]">Lihat Testimoni Pelanggan</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="testimonials" class="rounded-[28px] bg-[#F8FAFC] p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+                <div class="rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#1E40AF]">Panel Pelanggan</p>
+                            <h2 class="text-2xl font-bold text-slate-800">Testimoni Pelanggan</h2>
+                            <p class="mt-1 text-sm text-slate-500">Daftar pengalaman pelanggan yang terlihat rapi di dalam panel ini.</p>
+                        </div>
+                        <button type="button" onclick="document.getElementById('testimonialPanel').classList.remove('hidden-section')" class="rounded-full bg-[#1E40AF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17358a]">Tambah Testimoni</button>
+                    </div>
+
+                    <div id="testimonialPanel" class="hidden-section mt-5 rounded-[20px] bg-slate-50 p-5">
+                        <form onsubmit="submitTestimonial(event)">
+                            <div class="grid gap-4 md:grid-cols-2">
+                                <label class="block">
+                                    <span class="mb-2 block text-sm font-semibold text-slate-700">Nama</span>
+                                    <input id="testimonialName" type="text" class="w-full rounded-[14px] border border-slate-200 bg-white p-3 outline-none" required>
+                                </label>
+                                <label class="block">
+                                    <span class="mb-2 block text-sm font-semibold text-slate-700">Penilaian</span>
+                                    <select id="testimonialRating" class="w-full rounded-[14px] border border-slate-200 bg-white p-3 outline-none">
+                                        <option value="5">★★★★★ 5 Bintang</option>
+                                        <option value="4">★★★★☆ 4 Bintang</option>
+                                        <option value="3">★★★☆☆ 3 Bintang</option>
+                                        <option value="2">★★☆☆☆ 2 Bintang</option>
+                                        <option value="1">★☆☆☆☆ 1 Bintang</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <label class="mt-4 block">
+                                <span class="mb-2 block text-sm font-semibold text-slate-700">Testimoni</span>
+                                <textarea id="testimonialMessage" rows="3" class="w-full rounded-[14px] border border-slate-200 bg-white p-3 outline-none" required></textarea>
+                            </label>
+                            <div class="mt-4 flex flex-wrap gap-3">
+                                <button type="submit" class="rounded-full bg-[#1E40AF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17358a]">Simpan Testimoni</button>
+                                <button type="button" onclick="document.getElementById('testimonialPanel').classList.add('hidden-section')" class="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Tutup</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="mt-5 grid gap-4 md:grid-cols-2" id="testimonialList"></div>
+                </div>
+            </section>
+        </div>
+
+        <section id="faq" class="rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+                <div class="text-center sm:text-left">
+                    <h2 class="text-3xl font-bold text-[#1E40AF]">FAQ</h2>
+                </div>
+                <button type="button" onclick="openAdminPanel()" class="rounded-full bg-[#1E40AF] px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#17358a]">Login Admin</button>
+            </div>
+            <div class="space-y-3">
+                <details class="rounded-[20px] border border-slate-200 p-4">
+                    <summary class="cursor-pointer font-semibold text-slate-800">Apakah tiket bisa dibatalkan?</summary>
+                    <p class="mt-2 text-slate-600">Ya, tiket dapat dibatalkan sebelum jam keberangkatan dengan ketentuan tertentu.</p>
+                </details>
+                <details class="rounded-[20px] border border-slate-200 p-4">
+                    <summary class="cursor-pointer font-semibold text-slate-800">Bagaimana cara refund?</summary>
+                    <p class="mt-2 text-slate-600">Refund dapat diajukan melalui layanan pelanggan atau email resmi kami.</p>
+                </details>
+                <details class="rounded-[20px] border border-slate-200 p-4">
+                    <summary class="cursor-pointer font-semibold text-slate-800">Apakah anak kecil bayar penuh?</summary>
+                    <p class="mt-2 text-slate-600">Anak di bawah 3 tahun biasanya gratis jika tidak menempati kursi sendiri.</p>
+                </details>
+                <details class="rounded-[20px] border border-slate-200 p-4">
+                    <summary class="cursor-pointer font-semibold text-slate-800">Bagaimana jika tertinggal bus?</summary>
+                    <p class="mt-2 text-slate-600">Silakan hubungi customer service kami agar dapat membantu penjadwalan ulang.</p>
+                </details>
+            </div>
+        </section>
+
+        <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <section id="booking" class="h-full rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold text-[#1E40AF]">Form Pemesanan Tiket</h2>
+                <p class="mt-2 text-slate-600">Isi data penumpang dan perjalanan untuk memesan tiket Anda.</p>
+            </div>
+            <form id="bookingForm" class="space-y-4" onsubmit="submitBooking(event)">
+                <div class="grid gap-4 lg:grid-cols-2">
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Nama Lengkap</span>
+                        <input id="namaLengkap" type="text" class="w-full bg-transparent outline-none" required>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Nomor HP</span>
+                        <input id="nomorHp" type="tel" class="w-full bg-transparent outline-none" required>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Email</span>
+                        <input id="email" type="email" class="w-full bg-transparent outline-none" required>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Nomor Identitas (KTP/SIM)</span>
+                        <input id="identitas" type="text" class="w-full bg-transparent outline-none" required>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Kota Asal</span>
+                        <select id="asal" class="w-full bg-transparent outline-none">
+                            <option>Pontianak</option>
+                            <option>Singkawang</option>
+                            <option>Sintang</option>
+                        </select>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Kota Tujuan</span>
+                        <select id="tujuan" class="w-full bg-transparent outline-none">
+                            <option>Sintang</option>
+                            <option>Putussibau</option>
+                            <option>Sambas</option>
+                            <option>Ketapang</option>
+                        </select>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Tanggal Berangkat</span>
+                        <input id="tanggalBerangkat" type="date" class="w-full bg-transparent outline-none" required>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Jam Keberangkatan</span>
+                        <input id="jamBerangkat" type="time" class="w-full bg-transparent outline-none" required>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Jumlah Penumpang</span>
+                        <select id="jumlahPenumpang" class="w-full bg-transparent outline-none">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Pilih Kursi</span>
+                        <select id="pilihKursi" class="w-full bg-transparent outline-none">
+                            <option>A1</option>
+                            <option>A2</option>
+                            <option>B1</option>
+                            <option>B2</option>
+                        </select>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-slate-50 p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Jenis Kendaraan</span>
+                        <select id="jenisKendaraan" class="w-full bg-transparent outline-none">
+                            <option>Bus Ekonomi</option>
+                            <option>Bisnis</option>
+                            <option>Executive</option>
+                            <option>Sleeper</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="cekHarga()" class="rounded-full bg-[#1E40AF] px-6 py-3 font-semibold text-white transition hover:bg-[#17358a]">Cek Harga</button>
+                    <button type="submit" class="rounded-full bg-[#FACC15] px-6 py-3 font-semibold text-[#1F2937] transition hover:bg-yellow-300">Pesan Tiket</button>
+                </div>
+                <div class="rounded-[18px] border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                    <p class="font-semibold text-slate-800">Kode Booking</p>
+                    <p id="bookingCodeDisplay" class="mt-1 font-bold text-[#1E40AF]">Belum dibuat</p>
+                    <p class="mt-1 text-xs text-slate-500">Kode ini akan otomatis muncul di form pembayaran dan e-ticket.</p>
+                </div>
+                <div id="hargaInfo" class="rounded-[18px] border border-dashed border-[#FACC15] bg-yellow-50 p-4 text-sm text-slate-700"></div>
+            </form>
+        </section>
+
+        <section id="payment" class="h-full rounded-[28px] bg-[#F8FAFC] p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold text-[#1E40AF]">Metode Pembayaran Tiket</h2>
+                <p class="mt-2 text-slate-600">Pilih metode pembayaran yang sesuai sebelum tiket Anda aktif.</p>
+            </div>
+            <form id="paymentForm" class="space-y-4" onsubmit="submitPayment(event)">
+                <div class="grid gap-4 lg:grid-cols-2">
+                    <label class="rounded-[18px] border border-slate-200 bg-white p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Kode Booking</span>
+                        <input id="kodeBooking" type="text" class="w-full bg-transparent outline-none" readonly>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-white p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Nama Penumpang</span>
+                        <input id="namaPembayar" type="text" class="w-full bg-transparent outline-none" readonly>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-white p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Total Pembayaran</span>
+                        <input id="totalPembayaran" type="text" class="w-full bg-transparent outline-none" readonly>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-white p-3">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">Metode Pembayaran</span>
+                        <select id="metodePembayaran" class="w-full bg-transparent outline-none">
+                            <option>Transfer Bank</option>
+                            <option>QRIS</option>
+                            <option>E-Wallet</option>
+                        </select>
+                    </label>
+                    <label class="rounded-[18px] border border-slate-200 bg-white p-3 lg:col-span-2">
+                        <span class="mb-2 block text-sm font-semibold text-slate-700">E-Wallet</span>
+                        <select id="eWallet" class="w-full bg-transparent outline-none">
+                            <option>DANA</option>
+                            <option>OVO</option>
+                            <option>GoPay</option>
+                            <option>ShopeePay</option>
+                        </select>
+                    </label>
+                </div>
+                <label class="block rounded-[18px] border border-slate-200 bg-white p-3">
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Upload Bukti Pembayaran</span>
+                    <input id="buktiPembayaran" type="file" class="w-full">
+                </label>
+                <div class="flex flex-wrap gap-3">
+                    <button type="submit" class="rounded-full bg-[#1E40AF] px-6 py-3 font-semibold text-white transition hover:bg-[#17358a]">Bayar Sekarang</button>
+                    <button type="button" onclick="window.print()" class="rounded-full border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">Cetak Bukti</button>
+                </div>
+            </form>
+        </section>
+
+        </div>
+
+        <section id="eticket" class="rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200 lg:p-8">
+            <div class="mb-6 text-center">
+                <h2 class="text-3xl font-bold text-[#1E40AF]">Halaman E-Tiket</h2>
+                <p class="mt-2 text-slate-600">Tiket Anda siap digunakan saat keberangkatan.</p>
+            </div>
+            <div id="eTicketDisplay" class="rounded-[24px] border border-dashed border-[#1E40AF] bg-slate-50 p-6">
+                <div class="flex items-center justify-between border-b border-dashed pb-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#1E40AF]">E-TIKET</p>
+                        <h3 class="text-2xl font-black text-slate-900">BUS ALMIRA</h3>
+                    </div>
+                    <div class="rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">✔ LUNAS</div>
+                </div>
+                <div id="ticketContent" class="mt-4 grid gap-3 text-sm text-slate-700 md:grid-cols-2"></div>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="window.print()" class="rounded-full bg-[#FACC15] px-5 py-3 font-semibold text-[#1F2937] transition hover:bg-yellow-300">Cetak Tiket</button>
+                    <button onclick="alert('PDF akan segera tersedia dalam versi lanjutan.')" class="rounded-full border border-slate-300 px-5 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">Download PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="adminModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/70 p-4">
+            <div class="w-full max-w-6xl max-h-[90vh] overflow-hidden rounded-[32px] bg-white shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+                    <div>
+                        <h2 class="text-2xl font-black text-[#1E40AF]">Area Admin Bus Almira</h2>
+                        <p class="text-sm text-slate-500">Masuk untuk mengakses dashboard admin dalam satu panel.</p>
+                    </div>
+                    <button type="button" onclick="closeAdminPanel()" class="rounded-full border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Tutup</button>
+                </div>
+                <div class="max-h-[calc(90vh-88px)] overflow-y-auto p-6">
+                    <div id="adminLoginForm" class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+                        <div class="rounded-[24px] bg-[#1F2937] p-5 text-white">
+                            <h3 class="text-xl font-bold">Login Admin</h3>
+                            <p class="mt-2 text-sm text-slate-300">Gunakan akun admin untuk mengakses fitur internal.</p>
+                            <form class="mt-5 space-y-4" onsubmit="submitAdminLogin(event)">
+                                <label class="block text-sm font-semibold">
+                                    <span class="mb-2 block">Username</span>
+                                    <input id="adminUsername" type="text" class="w-full rounded-[14px] border border-white/20 bg-white/10 p-3 outline-none" value="admin">
+                                </label>
+                                <label class="block text-sm font-semibold">
+                                    <span class="mb-2 block">Password</span>
+                                    <input id="adminPassword" type="password" class="w-full rounded-[14px] border border-white/20 bg-white/10 p-3 outline-none" value="123456">
+                                </label>
+                                <button type="submit" class="rounded-full bg-[#FACC15] px-5 py-3 font-semibold text-[#1F2937]">Masuk</button>
+                                <p id="adminMessage" class="text-sm text-slate-300"></p>
+                            </form>
+                        </div>
+                        <div class="rounded-[24px] bg-slate-50 p-5">
+                            <h3 class="text-xl font-bold text-slate-800">Menu Admin</h3>
+                            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                                <div class="rounded-[16px] bg-white p-3 shadow-sm">Dashboard</div>
+                                <div class="rounded-[16px] bg-white p-3 shadow-sm">Data Penumpang</div>
+                                <div class="rounded-[16px] bg-white p-3 shadow-sm">Data Tiket</div>
+                                <div class="rounded-[16px] bg-white p-3 shadow-sm">Data Pembayaran</div>
+                                <div class="rounded-[16px] bg-white p-3 shadow-sm">Jadwal Bus</div>
+                                <div class="rounded-[16px] bg-white p-3 shadow-sm">Laporan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="adminDashboard" class="hidden mt-6 rounded-[24px] bg-slate-50 p-6 text-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#1E40AF]">Dashboard Admin</h3>
+                                <p class="text-sm text-slate-500">Selamat datang di panel administrasi Bus Almira.</p>
+                            </div>
+                            <button type="button" onclick="closeAdminPanel()" class="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Keluar</button>
+                        </div>
+                        <div class="mt-5 grid gap-4 md:grid-cols-4">
+                            <div class="rounded-[18px] bg-white p-4 shadow-sm">
+                                <p class="text-sm text-slate-500">Total Tiket</p>
+                                <p class="text-3xl font-black text-[#1E40AF]">125</p>
+                            </div>
+                            <div class="rounded-[18px] bg-white p-4 shadow-sm">
+                                <p class="text-sm text-slate-500">Pendapatan</p>
+                                <p class="text-3xl font-black text-[#1E40AF]">Rp45.000.000</p>
+                            </div>
+                            <div class="rounded-[18px] bg-white p-4 shadow-sm">
+                                <p class="text-sm text-slate-500">Bus Beroperasi</p>
+                                <p class="text-3xl font-black text-[#1E40AF]">20</p>
+                            </div>
+                            <div class="rounded-[18px] bg-white p-4 shadow-sm">
+                                <p class="text-sm text-slate-500">Penumpang Hari Ini</p>
+                                <p class="text-3xl font-black text-[#1E40AF]">75</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+                            <div class="rounded-[20px] border border-slate-200 bg-white p-4 shadow-sm">
+                                <div class="mb-3 flex items-center justify-between gap-2">
+                                    <h4 class="text-lg font-bold">Data Tiket</h4>
+                                    <button type="button" onclick="refreshAdminData()" class="rounded-full bg-[#1E40AF] px-3 py-2 text-sm font-semibold text-white">Refresh Hari Ini</button>
+                                </div>
+                                <p class="mb-3 text-sm text-slate-500">Data bisa diedit, dihapus, dan otomatis di-reset setiap hari.</p>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-slate-100 text-slate-700">
+                                            <tr>
+                                                <th class="p-2">Kode</th>
+                                                <th class="p-2">Nama</th>
+                                                <th class="p-2">Tujuan</th>
+                                                <th class="p-2">Status</th>
+                                                <th class="p-2">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ticketTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] border border-slate-200 bg-white p-4 shadow-sm">
+                                <h4 class="mb-3 text-lg font-bold">Data Pembayaran</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-slate-100 text-slate-700">
+                                            <tr>
+                                                <th class="p-2">Kode</th>
+                                                <th class="p-2">Nama</th>
+                                                <th class="p-2">Nominal</th>
+                                                <th class="p-2">Status</th>
+                                                <th class="p-2">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="paymentTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] border border-slate-200 bg-white p-4 shadow-sm">
+                                <h4 class="mb-3 text-lg font-bold">Edit Tracking Bus</h4>
+                                <div class="space-y-3 text-sm text-slate-600">
+                                    <label class="block">
+                                        <span class="mb-1 block font-semibold text-slate-700">Status</span>
+                                        <select id="trackingStatusSelect" class="w-full rounded-[12px] border border-slate-200 p-2">
+                                            <option>Sedang Berjalan</option>
+                                            <option>Istirahat</option>
+                                            <option>Sampai Tujuan</option>
+                                            <option>Tertunda</option>
+                                        </select>
+                                    </label>
+                                    <label class="block">
+                                        <span class="mb-1 block font-semibold text-slate-700">Kecepatan</span>
+                                        <input id="trackingSpeedInput" type="text" class="w-full rounded-[12px] border border-slate-200 p-2" placeholder="80 km/jam">
+                                    </label>
+                                    <label class="block">
+                                        <span class="mb-1 block font-semibold text-slate-700">Estimasi Tiba</span>
+                                        <input id="trackingEtaInput" type="text" class="w-full rounded-[12px] border border-slate-200 p-2" placeholder="14:35 WIB">
+                                    </label>
+                                    <label class="block">
+                                        <span class="mb-1 block font-semibold text-slate-700">Pesan Tracking</span>
+                                        <textarea id="trackingMessageInput" rows="3" class="w-full rounded-[12px] border border-slate-200 p-2" placeholder="Bus saat ini sedang ..."></textarea>
+                                    </label>
+                                    <label class="block">
+                                        <span class="mb-1 block font-semibold text-slate-700">Lokasi</span>
+                                        <input id="trackingLocationInput" type="text" class="w-full rounded-[12px] border border-slate-200 p-2" placeholder="📍 Posisi terbaru: ...">
+                                    </label>
+                                    <button type="button" onclick="saveTrackingData()" class="rounded-full bg-[#1E40AF] px-4 py-2 text-sm font-semibold text-white">Simpan Tracking</button>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] border border-slate-200 bg-white p-4 shadow-sm">
+                                <h4 class="mb-3 text-lg font-bold">Riwayat Pemesanan</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-slate-100 text-slate-700">
+                                            <tr>
+                                                <th class="p-2">Kode</th>
+                                                <th class="p-2">Tujuan</th>
+                                                <th class="p-2">Tanggal</th>
+                                                <th class="p-2">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b border-slate-200">
+                                                <td class="p-2">BK001</td>
+                                                <td class="p-2">Pontianak - Sintang</td>
+                                                <td class="p-2">30 Juni</td>
+                                                <td class="p-2 text-green-600 font-semibold">Lunas</td>
+                                            </tr>
+                                            <tr class="border-b border-slate-200">
+                                                <td class="p-2">BK002</td>
+                                                <td class="p-2">Pontianak - Putussibau</td>
+                                                <td class="p-2">01 Juli</td>
+                                                <td class="p-2 text-yellow-600 font-semibold">Pending</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#1F2937] py-10 text-white">
+        <div class="container mx-auto grid gap-8 px-4 lg:grid-cols-3 lg:px-6">
+            <div>
+                <h3 class="text-2xl font-black">BUS ALMIRA</h3>
+                <p class="mt-3 text-slate-300">Solusi perjalanan nyaman dan aman untuk seluruh Indonesia.</p>
+            </div>
+            <div>
+                <h4 class="font-bold">Menu</h4>
+                <ul class="mt-3 space-y-2 text-slate-300">
+                    <li><a href="#home" class="hover:text-[#FACC15]">Tentang Kami</a></li>
+                    <li><a href="#fleet" class="hover:text-[#FACC15]">Armada</a></li>
+                    <li><a href="#search" class="hover:text-[#FACC15]">Pesan Tiket</a></li>
+                    <li><a href="#tracking" class="hover:text-[#FACC15]">Tracking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold">Kontak</h4>
+                <ul class="mt-3 space-y-2 text-slate-300">
+                    <li><i class="fa-solid fa-phone mr-2 text-[#FACC15]"></i>0812-xxxx-xxxx</li>
+                    <li><i class="fa-solid fa-envelope mr-2 text-[#FACC15]"></i>busalmira@gmail.com</li>
+                    <li><i class="fa-solid fa-location-dot mr-2 text-[#FACC15]"></i>Pontianak, Kalimantan Barat</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-6 border-t border-white/10 pt-4 text-center text-sm text-slate-400">© <span id="year"></span> Bus Almira. All rights reserved.</div>
+    </footer>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .btn-animate {
+            animation: floatUp 1.8s ease-in-out infinite;
+        }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+    </style>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const adminInitialTickets = [
+            { id: 1, kode: 'BK001', nama: 'Budi', tujuan: 'Pontianak - Sintang', tanggal: '2026-06-30', status: 'Lunas' },
+            { id: 2, kode: 'BK002', nama: 'Rina', tujuan: 'Pontianak - Putussibau', tanggal: '2026-06-30', status: 'Pending' }
+        ];
+
+        const adminInitialPayments = [
+            { id: 1, kode: 'BK001', nama: 'Budi', nominal: 'Rp150.000', metode: 'QRIS', status: 'Terverifikasi' },
+            { id: 2, kode: 'BK002', nama: 'Rina', nominal: 'Rp250.000', metode: 'Transfer Bank', status: 'Menunggu' }
+        ];
+
+        const defaultTrackingData = {
+            status: 'Sedang Berjalan',
+            speed: '80 km/jam',
+            eta: '14:35 WIB',
+            message: 'Bus saat ini sedang melintas melalui jalur utama menuju tujuan.',
+            location: '📍 Posisi terbaru: KM 142, jalur Pontianak - Sintang'
+        };
+
+        const defaultTestimonials = [
+            { name: 'Budi', rating: 5, message: 'Sangat nyaman dan tepat waktu.' },
+            { name: 'Rina', rating: 5, message: 'Sopir ramah, bus bersih, dan aman.' },
+            { name: 'Andi', rating: 5, message: 'Booking online sangat mudah dan cepat.' }
+        ];
+
+        function getTestimonials() {
+            const stored = localStorage.getItem('busalmiraTestimonials');
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            localStorage.setItem('busalmiraTestimonials', JSON.stringify(defaultTestimonials));
+            return defaultTestimonials;
+        }
+
+        function renderTestimonials() {
+            const list = document.getElementById('testimonialList');
+            if (!list) return;
+            const testimonials = getTestimonials();
+            list.innerHTML = testimonials.map(item => {
+                const stars = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+                return `
+                    <article class="rounded-[24px] bg-white p-5 shadow-md">
+                        <p class="text-yellow-400">${stars}</p>
+                        <p class="mt-3 text-slate-600">“${item.message}”</p>
+                        <p class="mt-4 font-semibold text-slate-800">- ${item.name}</p>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function submitTestimonial(event) {
+            event.preventDefault();
+            const name = document.getElementById('testimonialName').value.trim();
+            const rating = Number(document.getElementById('testimonialRating').value);
+            const message = document.getElementById('testimonialMessage').value.trim();
+            if (!name || !message) return;
+            const testimonials = getTestimonials();
+            testimonials.unshift({ name, rating, message });
+            localStorage.setItem('busalmiraTestimonials', JSON.stringify(testimonials));
+            document.getElementById('testimonialName').value = '';
+            document.getElementById('testimonialRating').value = '5';
+            document.getElementById('testimonialMessage').value = '';
+            renderTestimonials();
+            alert('Testimoni Anda berhasil dikirim.');
+        }
+
+        function getAdminToday() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getAdminState() {
+            const today = getAdminToday();
+            const lastRefresh = localStorage.getItem('busalmiraAdminRefreshDate');
+            if (lastRefresh !== today) {
+                localStorage.setItem('busalmiraTickets', JSON.stringify(adminInitialTickets));
+                localStorage.setItem('busalmiraPayments', JSON.stringify(adminInitialPayments));
+                localStorage.setItem('busalmiraAdminRefreshDate', today);
+            }
+            return {
+                tickets: JSON.parse(localStorage.getItem('busalmiraTickets') || '[]'),
+                payments: JSON.parse(localStorage.getItem('busalmiraPayments') || '[]')
+            };
+        }
+
+        function saveAdminState(state) {
+            localStorage.setItem('busalmiraTickets', JSON.stringify(state.tickets));
+            localStorage.setItem('busalmiraPayments', JSON.stringify(state.payments));
+            localStorage.setItem('busalmiraAdminRefreshDate', getAdminToday());
+        }
+
+        function renderAdminDashboard() {
+            const state = getAdminState();
+            const ticketBody = document.getElementById('ticketTableBody');
+            const paymentBody = document.getElementById('paymentTableBody');
+
+            if (ticketBody) {
+                ticketBody.innerHTML = state.tickets.map(ticket => `
+                    <tr class="border-b border-slate-200">
+                        <td class="p-2">${ticket.kode}</td>
+                        <td class="p-2">${ticket.nama}</td>
+                        <td class="p-2">${ticket.tujuan}</td>
+                        <td class="p-2">${ticket.status}</td>
+                        <td class="p-2">
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="editTicket('${ticket.id}')" class="rounded-full bg-slate-100 px-2 py-1 text-xs">Edit</button>
+                                <button type="button" onclick="deleteTicket('${ticket.id}')" class="rounded-full bg-red-100 px-2 py-1 text-xs text-red-700">Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            if (paymentBody) {
+                paymentBody.innerHTML = state.payments.map(payment => `
+                    <tr class="border-b border-slate-200">
+                        <td class="p-2">${payment.kode}</td>
+                        <td class="p-2">${payment.nama}</td>
+                        <td class="p-2">${payment.nominal}</td>
+                        <td class="p-2">${payment.status}</td>
+                        <td class="p-2">
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="editPayment('${payment.id}')" class="rounded-full bg-slate-100 px-2 py-1 text-xs">Edit</button>
+                                <button type="button" onclick="deletePayment('${payment.id}')" class="rounded-full bg-red-100 px-2 py-1 text-xs text-red-700">Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function editTicket(id) {
+            const state = getAdminState();
+            const ticket = state.tickets.find(item => String(item.id) === String(id));
+            if (!ticket) return;
+            const kode = prompt('Edit kode booking', ticket.kode);
+            const nama = prompt('Edit nama penumpang', ticket.nama);
+            const tujuan = prompt('Edit tujuan', ticket.tujuan);
+            const status = prompt('Edit status', ticket.status);
+            if (kode !== null && nama !== null && tujuan !== null && status !== null) {
+                ticket.kode = kode.trim() || ticket.kode;
+                ticket.nama = nama.trim() || ticket.nama;
+                ticket.tujuan = tujuan.trim() || ticket.tujuan;
+                ticket.status = status.trim() || ticket.status;
+                saveAdminState(state);
+                renderAdminDashboard();
+            }
+        }
+
+        function deleteTicket(id) {
+            const state = getAdminState();
+            state.tickets = state.tickets.filter(item => String(item.id) !== String(id));
+            saveAdminState(state);
+            renderAdminDashboard();
+        }
+
+        function editPayment(id) {
+            const state = getAdminState();
+            const payment = state.payments.find(item => String(item.id) === String(id));
+            if (!payment) return;
+            const kode = prompt('Edit kode booking', payment.kode);
+            const nama = prompt('Edit nama penumpang', payment.nama);
+            const nominal = prompt('Edit nominal', payment.nominal);
+            const status = prompt('Edit status', payment.status);
+            if (kode !== null && nama !== null && nominal !== null && status !== null) {
+                payment.kode = kode.trim() || payment.kode;
+                payment.nama = nama.trim() || payment.nama;
+                payment.nominal = nominal.trim() || payment.nominal;
+                payment.status = status.trim() || payment.status;
+                saveAdminState(state);
+                renderAdminDashboard();
+            }
+        }
+
+        function deletePayment(id) {
+            const state = getAdminState();
+            state.payments = state.payments.filter(item => String(item.id) !== String(id));
+            saveAdminState(state);
+            renderAdminDashboard();
+        }
+
+        function refreshAdminData() {
+            const today = getAdminToday();
+            localStorage.setItem('busalmiraTickets', JSON.stringify(adminInitialTickets));
+            localStorage.setItem('busalmiraPayments', JSON.stringify(adminInitialPayments));
+            localStorage.setItem('busalmiraAdminRefreshDate', today);
+            renderAdminDashboard();
+            alert('Data admin berhasil di-refresh untuk hari ini.');
+        }
+
+        function getTrackingData() {
+            const stored = localStorage.getItem('busalmiraTracking');
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            localStorage.setItem('busalmiraTracking', JSON.stringify(defaultTrackingData));
+            return defaultTrackingData;
+        }
+
+        function saveTrackingData() {
+            const data = {
+                status: document.getElementById('trackingStatusSelect').value,
+                speed: document.getElementById('trackingSpeedInput').value || defaultTrackingData.speed,
+                eta: document.getElementById('trackingEtaInput').value || defaultTrackingData.eta,
+                message: document.getElementById('trackingMessageInput').value || defaultTrackingData.message,
+                location: document.getElementById('trackingLocationInput').value || defaultTrackingData.location
+            };
+            localStorage.setItem('busalmiraTracking', JSON.stringify(data));
+            renderTracking();
+            alert('Data tracking bus berhasil diperbarui.');
+        }
+
+        function renderTracking() {
+            const data = getTrackingData();
+            const statusDot = document.getElementById('trackingStatusDot');
+            const statusText = document.getElementById('trackingStatusText');
+            const speed = document.getElementById('trackingSpeed');
+            const eta = document.getElementById('trackingEta');
+            const message = document.getElementById('trackingMessage');
+            const location = document.getElementById('trackingLocation');
+            const statusSelect = document.getElementById('trackingStatusSelect');
+            const speedInput = document.getElementById('trackingSpeedInput');
+            const etaInput = document.getElementById('trackingEtaInput');
+            const messageInput = document.getElementById('trackingMessageInput');
+            const locationInput = document.getElementById('trackingLocationInput');
+
+            if (statusDot) statusDot.className = `h-3 w-3 rounded-full ${data.status === 'Sedang Berjalan' ? 'bg-green-500' : data.status === 'Istirahat' ? 'bg-yellow-500' : data.status === 'Sampai Tujuan' ? 'bg-blue-500' : 'bg-red-500'}`;
+            if (statusText) statusText.textContent = data.status;
+            if (speed) speed.textContent = `Kecepatan: ${data.speed}`;
+            if (eta) eta.textContent = `Estimasi Tiba: ${data.eta}`;
+            if (message) message.textContent = data.message;
+            if (location) location.textContent = data.location;
+            if (statusSelect) statusSelect.value = data.status;
+            if (speedInput) speedInput.value = data.speed.replace('Kecepatan: ', '').trim();
+            if (etaInput) etaInput.value = data.eta.replace('Estimasi Tiba: ', '').trim();
+            if (messageInput) messageInput.value = data.message;
+            if (locationInput) locationInput.value = data.location.replace('📍 Posisi terbaru: ', '').trim();
+        }
+
+        function openAdminPanel() {
+            const modal = document.getElementById('adminModal');
+            const loginForm = document.getElementById('adminLoginForm');
+            const dashboard = document.getElementById('adminDashboard');
+            const message = document.getElementById('adminMessage');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            loginForm.classList.remove('hidden');
+            dashboard.classList.add('hidden');
+            message.textContent = '';
+            document.getElementById('adminUsername').value = 'admin';
+            document.getElementById('adminPassword').value = '123456';
+            renderAdminDashboard();
+            renderTracking();
+        }
+
+        function closeAdminPanel() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAdminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const message = document.getElementById('adminMessage');
+            if (username === 'admin' && password === '123456') {
+                document.getElementById('adminLoginForm').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                renderAdminDashboard();
+                message.textContent = 'Login berhasil. Dashboard admin siap digunakan.';
+                message.className = 'text-sm font-semibold text-green-600';
+            } else {
+                message.textContent = 'Username atau password salah.';
+                message.className = 'text-sm font-semibold text-red-600';
+            }
+        }
+
+        renderTracking();
+        renderTestimonials();
+
+        function cekHarga() {
+            const asal = document.getElementById('asal').value;
+            const tujuan = document.getElementById('tujuan').value;
+            const jenis = document.getElementById('jenisKendaraan').value;
+            const penumpang = document.getElementById('jumlahPenumpang').value;
+            const hargaDasar = { 'Bus Ekonomi': 120000, 'Bisnis': 150000, 'Executive': 200000, 'Sleeper': 260000 };
+            const total = hargaDasar[jenis] * Number(penumpang);
+            document.getElementById('hargaInfo').innerHTML = `Estimasi harga untuk ${asal} → ${tujuan} (${jenis}) untuk ${penumpang} penumpang: <strong>Rp${total.toLocaleString('id-ID')}</strong>`;
+            document.getElementById('totalPembayaran').value = `Rp${total.toLocaleString('id-ID')}`;
+            return document.getElementById('totalPembayaran').value;
+        }
+
+        function getBookingSummary() {
+            const nama = document.getElementById('namaLengkap').value.trim() || document.getElementById('namaPembayar').value.trim() || 'Nama belum diisi';
+            let kode = document.getElementById('kodeBooking').value.trim();
+            if (!kode) {
+                kode = `BK${Math.floor(1000 + Math.random() * 9000)}`;
+            }
+            document.getElementById('kodeBooking').value = kode;
+            document.getElementById('bookingCodeDisplay').textContent = kode;
+            document.getElementById('namaPembayar').value = nama;
+            if (!document.getElementById('totalPembayaran').value) {
+                cekHarga();
+            }
+            return {
+                kode,
+                nama,
+                total: document.getElementById('totalPembayaran').value || 'Rp0'
+            };
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            const booking = getBookingSummary();
+            cekHarga();
+            document.getElementById('payment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            alert(`Pemesanan berhasil dibuat. Kode booking Anda: ${booking.kode}`);
+        }
+
+        function submitPayment(event) {
+            event.preventDefault();
+            const booking = getBookingSummary();
+            const kode = booking.kode;
+            const nama = booking.nama;
+            const total = booking.total;
+            const metode = document.getElementById('metodePembayaran').value;
+            const ewallet = document.getElementById('eWallet').value;
+            const bukti = document.getElementById('buktiPembayaran').files[0];
+
+            document.getElementById('ticketContent').innerHTML = `
+                <div><p class="font-semibold text-slate-800">Kode Tiket</p><p>${kode}</p></div>
+                <div><p class="font-semibold text-slate-800">Nama Penumpang</p><p>${nama}</p></div>
+                <div><p class="font-semibold text-slate-800">Nomor HP</p><p>${document.getElementById('nomorHp').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Email</p><p>${document.getElementById('email').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Nomor Identitas</p><p>${document.getElementById('identitas').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Bus</p><p>${document.getElementById('jenisKendaraan').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Kelas</p><p>${document.getElementById('jenisKendaraan').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Kursi</p><p>${document.getElementById('pilihKursi').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Asal</p><p>${document.getElementById('asal').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Tujuan</p><p>${document.getElementById('tujuan').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Tanggal</p><p>${document.getElementById('tanggalBerangkat').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Jam</p><p>${document.getElementById('jamBerangkat').value}</p></div>
+                <div><p class="font-semibold text-slate-800">Status</p><p>✔ LUNAS</p></div>
+                <div><p class="font-semibold text-slate-800">Metode</p><p>${metode} ${metode === 'E-Wallet' ? `(${ewallet})` : ''}</p></div>
+                <div><p class="font-semibold text-slate-800">Bukti</p><p>${bukti ? bukti.name : 'Tidak ada file'}</p></div>
+                <div><p class="font-semibold text-slate-800">Total</p><p>${total}</p></div>
+            `;
+
+            document.getElementById('eticket').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            alert('Pembayaran berhasil diterima. E-ticket Anda sudah siap.');
+        }
+    </script>
+</body>
+</html>
